@@ -1,0 +1,306 @@
+/* Variabel Warna Dasar (Dibuat Mode Gelap Permanen) */
+:root {
+    --bg-color: #000000; /* Hitam */
+    --text-color: #ffffff; /* Putih */
+    --accent-color: #ff0000;
+    --line-color: #ffffff;
+    --font-serif: 'Times New Roman', serif; 
+    --font-sans: 'Helvetica Neue', Arial, sans-serif;
+    
+    --header-gradient: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 1) 0%,      
+        rgba(0, 0, 0, 0.8) 70%,   
+        rgba(0, 0, 0, 0) 100%     
+    );
+}
+
+/* KODE DARK-MODE DIHAPUS */
+
+/*======================================================
+  1. ANIMASI KHUSUS
+======================================================*/
+
+/* 1.1 Keyframes untuk Fade In */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Terapkan Fade In pada Kontainer Utama */
+.container.fade-in {
+    animation: fadeIn 1s ease-out forwards;
+}
+
+/* 1.2 Keyframes untuk Pulse Button DIHAPUS */
+
+
+/*======================================================
+  2. RESET & GLOBAL STYLES
+======================================================*/
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { 
+    font-family: var(--font-sans); 
+    line-height: 1.5; 
+    background-color: var(--bg-color); 
+    color: var(--text-color); 
+    /* Transisi dihapus karena warna tidak akan berubah */
+    padding-top: 65px; 
+}
+a { color: var(--text-color); text-decoration: none; transition: color 0.2s, border-color 0.2s; border-bottom: 1px solid transparent; padding-bottom: 2px; }
+a:hover { border-bottom-color: var(--line-color); }
+hr { border: none; border-bottom: 2px solid var(--line-color); margin: 80px 0; opacity: 0.1; transition: border-color 0.5s; }
+
+
+/*======================================================
+  3. HEADER & NAVIGASI
+======================================================*/
+.site-header { 
+    position: fixed; 
+    top: 0; 
+    width: 100%; 
+    z-index: 1000; 
+    background: var(--header-gradient); 
+    /* Transisi dihapus karena warna tidak akan berubah */
+}
+
+.site-header > .container {
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    padding: 10px 40px; 
+    max-width: 1400px; 
+    margin: 0 auto;
+}
+
+.site-title { font-family: var(--font-serif); font-size: 2.5em; letter-spacing: 8px; font-weight: 900; }
+.main-nav ul { list-style: none; display: flex; gap: 35px; }
+
+/* KODE #theme-toggle DIHAPUS */
+
+
+/*======================================================
+  4. LAYOUT UTAMA & GRID
+======================================================*/
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+.top-layout-wrapper {
+    display: grid;
+    grid-template-columns: 5fr 3fr 2fr; 
+    gap: 30px; 
+    padding-top: 0; 
+    margin-bottom: 80px; 
+}
+
+/* Kolom 1: Video (Hero Vlog) + Quote */
+.hero-vlog {
+    grid-column: 1 / 2; 
+    grid-row: 1 / 3; 
+    padding-bottom: 0;
+    border-bottom: none;
+    position: relative; 
+    z-index: 1; 
+    display: flex;
+    flex-direction: column;
+}
+
+.hero-vlog .vlog-media { 
+    will-change: transform; transition: transform 0.1s linear; box-shadow: 0 10px 30px rgba(255, 255, 255, 0.1); /* Diubah ke gelap */
+    margin-bottom: 25px; 
+}
+.video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border: 3px solid var(--line-color); }
+.video-wrapper iframe, 
+.video-wrapper video { 
+    position: absolute; top: 0; left: 0; 
+    width: 100%; height: 100%; 
+    object-fit: cover; display: block;
+    transition: transform 0.4s ease-in-out; 
+    transform: scale(1);
+}
+.video-wrapper:hover video { transform: scale(1.03); }
+.video-wrapper.is-playing video { transform: scale(1.05); }
+
+.creator-quote {
+    font-family: var(--font-serif); 
+    font-size: 1.25em;
+    line-height: 1.4;
+    padding-left: 30px; 
+    border-left: 5px solid var(--line-color); 
+    opacity: 0.9;
+    font-style: italic;
+    margin-top: 15px; 
+    transition: all 0.5s;
+}
+
+.creator-quote:hover {
+    border-left-color: var(--accent-color); 
+    opacity: 1;
+}
+
+.creator-quote p { margin-bottom: 10px; }
+.creator-quote cite { display: block; font-size: 0.7em; font-style: normal; text-transform: uppercase; letter-spacing: 2px; opacity: 0.6; }
+
+/* Kolom 2: Deskripsi Video (.vlog-content) */
+.vlog-content-wrapper {
+    grid-column: 2 / 3; 
+    grid-row: 1 / 3; 
+    padding-top: 20px; 
+}
+.vlog-content { display: flex; flex-direction: column; }
+.vlog-title { font-family: var(--font-serif); font-size: 3em; line-height: 1.1; margin-bottom: 15px; font-weight: bold; text-transform: uppercase; }
+.vlog-meta { font-size: 0.9em; opacity: 0.7; margin-bottom: 25px; }
+.vlog-description { font-family: var(--font-serif); font-size: 1.1em; margin-bottom: 20px; line-height: 1.6; }
+
+/* Dokumentasi Slide (Optimasi) */
+.docs-container { 
+    font-family: var(--font-sans); font-style: italic; 
+    border-left: 2px solid var(--line-color); padding-left: 10px; 
+    max-height: 0; overflow: hidden; opacity: 1; 
+    transition: max-height 0.7s ease-out, margin 0.7s ease-out, border-color 0.3s; /* Optimasi Animasi */
+}
+.slide-down { 
+    max-height: 500px; 
+    margin-bottom: 20px; 
+    border-left-color: var(--accent-color); 
+}
+
+#show-docs-btn { 
+    display: inline-block; margin-top: 20px; padding: 10px 15px; 
+    border: 2px solid var(--line-color); background: transparent; 
+    font-weight: bold; text-transform: uppercase; cursor: pointer; 
+    transition: all 0.2s; color: var(--text-color); 
+}
+#show-docs-btn:hover { background: var(--line-color); color: var(--bg-color); }
+
+
+/* Kolom 3: Box Identitas Diri */
+.top-right-profile {
+    grid-column: 3 / 4; 
+    grid-row: 1 / 3; 
+    padding: 25px; 
+    background-color: var(--bg-color);
+    border: 1px solid rgba(255, 255, 255, 0.2); /* Diubah ke putih buram */
+    box-shadow: 0 5px 20px rgba(255, 255, 255, 0.05); /* Diubah ke putih buram */
+    /* Transisi dihapus */
+    border-radius: 0; 
+}
+.profile-title { 
+    font-family: var(--font-sans); font-size: 1.2em;
+    text-transform: uppercase; font-weight: 600;
+    margin-bottom: 20px; text-align: left; 
+    border-bottom: 1px solid var(--line-color);
+    padding-bottom: 10px; opacity: 0.8; 
+}
+.profile-image { 
+    overflow: hidden; position: relative;
+    margin-bottom: 25px; border: 1px solid var(--line-color); 
+}
+.profile-image img { 
+    width: 100%; height: auto; display: block;
+    transition: transform 0.4s ease-in-out;
+    filter: none; 
+}
+.profile-image img:hover {
+    filter: none; 
+    transform: scale(1.03);
+}
+.profile-content .profile-text { 
+    font-family: var(--font-sans); font-size: 0.95em;
+    line-height: 1.6; margin-bottom: 20px;
+}
+.instagram-link { font-weight: bold; color: var(--text-color); }
+
+
+/*======================================================
+  5. POIN FOKUS & LOKASI (GRID BOX)
+======================================================*/
+.primary-content {
+    max-width: 1400px; padding: 0 40px; margin: 0 auto; 
+}
+.gallery-section { 
+    padding-top: 40px; padding-bottom: 80px; 
+}
+.gallery-title { 
+    font-family: var(--font-serif); font-size: 2.5em; 
+    text-align: left; margin-bottom: 50px; 
+    border-left: 5px solid var(--line-color); 
+    padding-left: 15px; 
+}
+
+.location-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 30px;
+}
+
+.location-item {
+    border: 1px solid rgba(255, 255, 255, 0.1); /* Diubah ke putih buram */
+    background-color: var(--bg-color);
+    border-radius: 0; 
+    padding: 30px;
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.03); /* Diubah ke putih buram */
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out, border-color 0.3s, background-color 0.3s;
+}
+
+.location-item:hover {
+    transform: translateY(-5px); 
+    box-shadow: 0 15px 30px rgba(255, 255, 255, 0.1); /* Diubah ke putih buram */
+    border-color: rgba(255, 255, 255, 0.5); 
+    background-color: rgba(255, 255, 255, 0.05); /* Diubah ke putih buram */
+}
+
+.location-icon { display: inline-block; font-size: 2.5em; margin-bottom: 15px; }
+
+.location-item h4 { font-size: 1.1em; text-transform: uppercase; margin-bottom: 10px; font-weight: 700; }
+.location-item p { font-size: 0.9em; opacity: 0.8; line-height: 1.5; margin-bottom: 20px; }
+.location-tag {
+    display: block; font-size: 0.75em; font-weight: bold;
+    color: var(--text-color); padding: 5px 10px;
+    border: 1px solid var(--line-color);
+    width: fit-content; opacity: 0.6;
+    transition: opacity 0.3s;
+}
+.location-item:hover .location-tag {
+    opacity: 1;
+}
+
+/*======================================================
+  6. FOOTER & RESPONSIVITAS
+======================================================*/
+.site-footer { text-align: center; padding: 30px; border-top: 2px solid var(--line-color); font-size: 0.85em; text-transform: uppercase; }
+
+@media (max-width: 1200px) {
+    .site-header > .container { padding: 10px 40px; }
+
+    .top-layout-wrapper { 
+        grid-template-columns: 3fr 1fr; 
+        gap: 40px;
+    }
+    .hero-vlog { grid-column: 1 / 2; grid-row: 1 / 2; }
+    .vlog-content-wrapper { grid-column: 1 / 2; grid-row: 2 / 3; padding-top: 0; }
+    .top-right-profile { grid-column: 2 / 3; grid-row: 1 / 3; }
+    .location-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 1024px) {
+    .site-header > .container { padding: 10px 40px; }
+
+    .top-layout-wrapper { display: flex; flex-direction: column; gap: 40px; }
+    .vlog-content-wrapper, .hero-vlog, .top-right-profile { width: 100%; order: initial; padding-top: 0; }
+    .top-right-profile { order: -1; } 
+}
+
+@media (max-width: 600px) {
+    .site-header > .container { padding: 10px 20px; }
+
+    .location-grid { grid-template-columns: 1fr; }
+    .container { padding: 0 20px; }
+    .site-title { font-size: 1.5em; letter-spacing: 4px; }
+    .vlog-title { font-size: 2.5em; }
+    .gallery-title { font-size: 2em; }
+    .main-nav ul { display: none; }
+}
